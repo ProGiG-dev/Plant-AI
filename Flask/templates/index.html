@@ -19,7 +19,7 @@
   <!-- //font-awesome icons -->
 
   <!--stylesheets-->
-  <link href="css/style.css" rel='stylesheet' type='text/css' media="all">
+  <link href="../static/styles/style.css" rel='stylesheet' type='text/css' media="all">
   <!--//stylesheets-->
 
 </head>
@@ -54,7 +54,8 @@
           </h5>
         </div>
         <div class="two-demo-button mt-md-4 mt-3">
-          <p> Developing models for making disease detection easy and imporving crop production</p>
+          <p> Developing models for making disease detection easy and providing solutions for improving crop production
+          </p>
         </div>
 
       </div>
@@ -66,15 +67,19 @@
   <section class="about py-lg-4 py-md-3 py-sm-3 py-3" id="about">
     <div class="container py-lg-5 py-md-4 py-sm-4 py-3">
       <div class="row">
-        <div class="col-lg-6 about-imgs-txt pt-10">
-          <img src="images/4.jpg" alt="news image" class="img-fluid" style="border-radius: 8px;">
+        <div class="col-lg-6 about-imgs-txt pt-3">
+          <img src="../static/images/4.jpg" alt="news image" class="img-fluid" style="border-radius: 8px;">
         </div>
-        <div class="col-lg-6 text-justify about-two-grids pt-5">
-          <h3 class="title  mb-md-4 mb-sm-3 mb-3 text-center">About</h3>
+        <div class="col-lg-6 text-justify about-two-grids pt-3">
+          <h3 class="title text-center">About</h3>
           <div class="about-para-txt">
-            <p>sed do eiusmod tempor incididunt ut Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet, eiusmod tempor
-              incididunt ut labore et consectetur adipiscing sed do eiusmod tempor incididunt ut Lorem ipsum dolor sit
-              amet Lorem ipsum dolor sit amet, eiusmod tempor incididunt ut labore et consectetur adipiscing</p>
+            <p>Food security for billions of people on earth requires minimizing crop damage by timely detection of
+              diseases.Developing methods for detection of plant diseases serves the dual purpose of increasing crop
+              yield and reducing pesticide use without knowing about the proper disease. Along with development of
+              better crop varieties, disease detection is thus paramount goal for achieving food security. The
+              traditional method of disease detection has been to use manual examination by either farmers or experts,
+              which can be time consuming and costly, proving infeasible for millions of small and medium sized farms
+              around the world.</p>
           </div>
         </div>
       </div>
@@ -104,8 +109,8 @@
               <span class="fa fa-pagelines" aria-hidden="true"></span>
             </div>
             <div class="ser-sevice-grid">
-              <h4 class="pb-3">High Accuracy</h4>
-              <p>The Accuracy of correct detection is about 98%.</p>
+              <h4 class="pb-3">Cause and Solution</h4>
+              <p>Provides the cause and solution of the identified diseases.</p>
             </div>
           </div>
         </div>
@@ -128,9 +133,19 @@
   <section class="blog_w3ls py-3 pb-5 pt-10" id="test">
     <div class="container pb-xl-5 pb-lg-3">
       <h3 class="title text-center mb-lg-5 mb-md-4 mb-sm-4 mb-3"> Test Your Plants</h3>
-      <div class="row">
-
+      <div class="row" style="justify-content: center;">
+        <form action="{{ url_for('predict') }}" method="POST" enctype=multipart/form-data>
+          <div class="form-group text-center">
+            <label for="exampleFormControlFile1"><b>Input a file</b></label>
+            <input type="file" name="file" class="form-control-file" id="inputImage" onchange=previewImage(event)
+              required>
+            <br />
+            <button class="btn btn-primary" type="submit"> Predict </button>
+          </div>
+        </form>
       </div>
+      <img id="output-image" class="rounded mx-auto d-block" />
+      <br />
     </div>
 
   </section>
@@ -164,6 +179,17 @@
   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"
     integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
     crossorigin="anonymous"></script>
+
+  <script>
+    function previewImage(event) {
+      var reader = new FileReader();
+      reader.onload = function () {
+        var output = document.getElementById('output-image')
+        output.src = reader.result;
+      }
+      reader.readAsDataURL(event.target.files[0]);
+    }
+  </script>
 </body>
 
 </html>

@@ -469,7 +469,7 @@ background-color: #212121;
 /* banner */
 
 .main-top {
-  background: linear-gradient(rgba(46, 46, 46, 0.418), rgba(27, 27, 27, 0.349)),
+  background: linear-gradient(rgba(46, 46, 46, 0.493), rgba(27, 27, 27, 0.466)),
     url(../images/b7.jpg) no-repeat bottom;
   background-size: cover;
   -webkit-background-size: cover;
@@ -532,9 +532,34 @@ button.btn1:hover,
 }
 
 /* //banner */
+/*--inner-banner -- */
+.inner_page-banner {
+  text-align: center;
+  background: url(../images/b7.jpg) no-repeat center;
+  background-size: cover;
+  -webkit-background-size: cover;
+  -moz-background-size: cover;
+  -o-background-size: cover;
+  -ms-background-size: cover;
+  min-height: 300px;
+}
+
+.using-border {
+  width: 100%;
+  border: none;
+  background: #7d5dba;
+  text-align: center;
+}
+
+ul.short_ls li a {
+  color: #ffffff;
+  text-decoration: none;
+}
 
 /* about */
-
+.about-two-grids{
+color: rgb(129, 40, 189);
+}
 .about-oil-w3layouts {
   padding: 3em 1em;
   color: #000;
@@ -600,10 +625,10 @@ a.move-top {
     font-size: 31px;
   }
   #logo a {
-    font-size: 32px;
+    font-size: 30px;
   }
   .title {
-    font-size: 35px;
+    font-size: 30px;
   }
   .collection-w3layouts h4,
   .ser-sevice-grid h4,
